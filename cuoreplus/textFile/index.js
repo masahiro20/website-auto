@@ -41,7 +41,8 @@ $(function () {
   let index = 0;
 
   function updateOverlay(i) {
-    const noOverlay = i === 1 || i === 2;
+    // 画像が1枚だけ（固定表示）のときは暗いフィルターをかけない
+    const noOverlay = imagesPc.length === 1 || i === 1 || i === 2;
     if (imgWrapperPc) imgWrapperPc.classList.toggle('no-overlay', noOverlay);
     if (imgWrapperSp) imgWrapperSp.classList.toggle('no-overlay', noOverlay);
   }
@@ -51,7 +52,8 @@ $(function () {
   messages.forEach((msg, i) => msg.classList.toggle('appear', i === 0));
   updateOverlay(index);
 
-  setInterval(() => {
+  // 画像が2枚以上のときだけ切り替える（1枚なら固定表示）
+  if (imagesPc.length > 1) setInterval(() => {
     imagesPc.eq(index).fadeOut('slow');
     imagesSp.eq(index).fadeOut('slow');
     messages[index].classList.remove('appear');
