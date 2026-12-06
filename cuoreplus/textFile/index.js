@@ -51,7 +51,8 @@ $(function () {
   messages.forEach((msg, i) => msg.classList.toggle('appear', i === 0));
   updateOverlay(index);
 
-  setInterval(() => {
+  // 画像が2枚以上のときだけ切り替える（1枚なら固定表示）
+  if (imagesPc.length > 1) setInterval(() => {
     imagesPc.eq(index).fadeOut('slow');
     imagesSp.eq(index).fadeOut('slow');
     messages[index].classList.remove('appear');
