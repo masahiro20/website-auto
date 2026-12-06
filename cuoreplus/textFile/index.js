@@ -41,8 +41,7 @@ $(function () {
   let index = 0;
 
   function updateOverlay(i) {
-    // 画像が1枚だけ（固定表示）のときは暗いフィルターをかけない
-    const noOverlay = imagesPc.length === 1 || i === 1 || i === 2;
+    const noOverlay = i === 1 || i === 2;
     if (imgWrapperPc) imgWrapperPc.classList.toggle('no-overlay', noOverlay);
     if (imgWrapperSp) imgWrapperSp.classList.toggle('no-overlay', noOverlay);
   }
